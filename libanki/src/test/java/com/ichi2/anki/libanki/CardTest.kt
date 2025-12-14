@@ -86,7 +86,7 @@ class CardTest : InMemoryAnkiTest() {
         assertEquals(1, note.numberOfCards())
         val noteType = col.notetypes.current()
         // adding a new template should automatically create cards
-        var t =
+        val t =
             Notetypes.newTemplate("rev").apply {
                 qfmt = "{{Front}}1"
                 afmt = ""
@@ -95,10 +95,10 @@ class CardTest : InMemoryAnkiTest() {
         col.notetypes.save(noteType)
         assertEquals(2, note.numberOfCards())
         // if the template is changed to remove cards, they'll be removed
-        t =
-            noteType.templates[1].apply {
-                qfmt = "{{Back}}"
-            }
+        noteType.templates[1].apply {
+            qfmt = "{{Back}}"
+        }
+
         col.notetypes.save(noteType)
         val rep = col.getEmptyCards().emptyCids()
         col.removeCardsAndOrphanedNotes(rep)
@@ -232,7 +232,8 @@ class CardTest : InMemoryAnkiTest() {
 
         // at the time of writing, "missing template" is a hardcoded string. permalink:
         // https://github.com/ankitects/anki/blob/71ec878780c1b81b49b1e18b3c41237bda51e20c/rslib/src/notetype/render.rs#L54-L64
-        val ex = assertFailsWith<BackendInvalidInputException> { col.getCard(cid).renderOutput(col) }
+        val ex =
+            assertFailsWith<BackendInvalidInputException> { col.getCard(cid).renderOutput(col) }
         assertThat(ex.message, equalTo("missing template"))
     }
 
